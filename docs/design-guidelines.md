@@ -55,6 +55,8 @@ dividers use `border-white/10`.
 - Errors inside overlays: `text-red-300`.
 - Charts use `--chart-1…5` (dark values via the overlay's `dark` scope) plus
   the extra palette in `dashboard/typePalette.ts`.
+- Activity heatmap: one hue, `--chart-2` (green in the dark scope) at 30 / 55 /
+  80 / 100% opacity for the four levels; empty days `bg-white/[0.06]`.
 
 ## Components
 

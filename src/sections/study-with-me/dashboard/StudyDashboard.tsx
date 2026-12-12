@@ -25,6 +25,7 @@ import {
   sanitizeWeeklyHours,
   type WeekSummary,
 } from "../lib/studyWeeks";
+import { StudyActivityHeatmap } from "./StudyActivityHeatmap";
 import { WeeklyStudyChart } from "./WeeklyStudyChart";
 import { WeeklyStudyTable } from "./WeeklyStudyTable";
 
@@ -144,6 +145,8 @@ export const StudyDashboard = () => {
 
       {hasData ? (
         <>
+          <StudyActivityHeatmap log={log ?? {}} nowMs={nowMs} />
+
           <section className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
             <h2 className="mb-2 text-sm font-medium text-white/80">Last {CHART_WEEKS} weeks</h2>
             <WeeklyStudyChart
