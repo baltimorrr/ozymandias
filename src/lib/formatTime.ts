@@ -1,18 +1,14 @@
-import { intervalToDuration } from "date-fns";
+const pad = (value: number) => String(value).padStart(2, "0");
 
+/**
+ * Formats seconds as HH:MM:SS with unbounded hours (e.g. "1000:00:00").
+ * Negative values mean overtime (studied beyond the bank) and get a "+" prefix.
+ */
 export const formatSecondsToHMS = (seconds: number) => {
-  const duration = intervalToDuration({ start: 0, end: seconds * 1000 });
-
-  const totalHours =
-    Number(duration?.hours || 0) + Number(duration?.days || 0) * 24;
-  const hours = totalHours > 9 ? totalHours : `0${totalHours}`;
-  const minutes =
-    Number(duration?.minutes || 0) > 9
-      ? duration?.minutes
-      : `0${duration?.minutes || 0}`;
-  const secondsValue =
-    Number(duration?.seconds || 0) > 9
-      ? duration?.seconds
-      : `0${duration?.seconds || 0}`;
-  return `${hours}:${minutes}:${secondsValue}`;
+  const total = Math.floor(Math.abs(seconds));
+  const hours = Math.floor(total / 3600);
+  const minutes = Math.floor((total % 3600) / 60);
+  const secs = total % 60;
+  const sign = seconds < 0 ? "+" : "";
+  return `${sign}${pad(hours)}:${pad(minutes)}:${pad(secs)}`;
 };

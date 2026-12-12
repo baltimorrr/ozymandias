@@ -1,0 +1,1 @@
+- [Shell hook limits](reference_shell-hook-limits.md): "build" and node_modules are blocked in Bash; how to verify instead
